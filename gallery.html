@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GALLERY ｜ しろあるき</title>
+<meta name="description" content="日本各地の城をめぐる記録サイト「しろあるき」のギャラリー。城のイラストと漫画を並べています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gray-bg:      #4b4a45;
+    --gray-bg-deep: #3d3c38;
+    --gray-line:    #605f58;
+    --paper:        #ede7d8;
+    --paper-dim:    #ddd6c3;
+    --ink:          #3a362e;
+    --ink-soft:     #6b6558;
+    --green:        #4a6956;
+    --green-deep:   #2f4439;
+    --green-pale:   #9bb3a3;
+    --gold:         #a98e56;
+
+    --wall-w: 56px;
+    --wall-w-m: 20px;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+
+  body{
+    background: var(--gray-bg);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.035) 0px, rgba(0,0,0,0.035) 1px, transparent 1px, transparent 64px);
+    color: var(--ink);
+    font-family: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,h2,h3,.brand,.page-title{
+    font-family: "Shippori Mincho", serif;
+  }
+
+  .wall{
+    position: fixed;
+    top:0; bottom:0;
+    width: var(--wall-w);
+    background: var(--green);
+    background-image: linear-gradient(180deg, var(--green-deep), var(--green) 12%, var(--green) 88%, var(--green-deep));
+    z-index: 40;
+  }
+  .wall::after{
+    content:"";
+    position:absolute; top:0; bottom:0;
+    width: 6px;
+    background: var(--green-deep);
+    opacity:.55;
+  }
+  .wall.left{ left:0; }
+  .wall.left::after{ right:0; }
+  .wall.right{ right:0; }
+  .wall.right::after{ left:0; }
+
+  .page{
+    margin: 0 var(--wall-w);
+    min-height: 100vh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  header{
+    padding: 28px clamp(20px, 5vw, 64px) 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 24px;
+    border-bottom: 1px solid var(--gray-line);
+  }
+  .brand{
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--paper);
+    letter-spacing: .06em;
+    text-decoration:none;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .brand small{
+    font-family:"Zen Kaku Gothic New",sans-serif;
+    font-size:.62rem;
+    font-weight:500;
+    color: var(--green-pale);
+    letter-spacing:.16em;
+  }
+  nav.main ul{
+    list-style:none;
+    display:flex;
+    gap: clamp(18px, 3vw, 40px);
+    margin:0; padding:0;
+  }
+  nav.main a{
+    color: var(--paper-dim);
+    text-decoration:none;
+    font-size: .98rem;
+    letter-spacing:.04em;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: border-color .2s, color .2s;
+  }
+  nav.main a:hover,
+  nav.main a:focus-visible{
+    color: var(--paper);
+    border-color: var(--green-pale);
+  }
+  nav.main a[aria-current="page"]{
+    color: var(--paper);
+    border-color: var(--gold);
+  }
+
+  .page-head{
+    padding: clamp(40px, 6vw, 64px) clamp(20px, 5vw, 64px) clamp(28px, 4vw, 40px);
+  }
+  .page-head .eyebrow{
+    color: var(--green-pale);
+    font-size:.85rem;
+    letter-spacing:.1em;
+    margin: 0 0 12px;
+  }
+  .page-title{
+    color: var(--paper);
+    font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+    font-weight: 800;
+    margin: 0 0 14px;
+  }
+  .page-head p{
+    color: var(--paper-dim);
+    max-width: 56ch;
+    margin:0;
+  }
+
+  .stone-divider{
+    height: 22px;
+    background:
+      linear-gradient(135deg, transparent 45%, var(--gray-line) 45%, var(--gray-line) 55%, transparent 55%),
+      linear-gradient(45deg, transparent 45%, var(--gray-line) 45%, var(--gray-line) 55%, transparent 55%);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 0;
+    opacity:.5;
+  }
+
+  /* ---- ギャラリー ---- */
+  .gallery{
+    background: var(--paper);
+    flex:1;
+    padding: clamp(48px, 7vw, 80px) clamp(20px, 5vw, 64px) clamp(64px, 8vw, 96px);
+  }
+  .gallery-filter{
+    display:flex;
+    gap: 10px;
+    flex-wrap:wrap;
+    margin-bottom: 32px;
+  }
+  .gallery-filter button{
+    font-family:inherit;
+    font-size:.88rem;
+    padding: 7px 18px;
+    border: 1px solid var(--ink-soft);
+    background: transparent;
+    color: var(--ink-soft);
+    border-radius: 999px;
+    cursor:pointer;
+  }
+  .gallery-filter button:hover{
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .gallery-filter button.is-active{
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--paper);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .tile{
+    margin:0;
+    cursor:pointer;
+    background:#fff;
+    padding: 10px 10px 0;
+    border: 1px solid var(--paper-dim);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .tile:hover,
+  .tile:focus-visible{
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(58,54,46,.18);
+    outline:none;
+  }
+  .tile.is-hidden{ display:none; }
+  .tile .art{
+    width:100%;
+    aspect-ratio: 4/3;
+    display:block;
+    object-fit:cover;
+  }
+  .tile figcaption{
+    padding: 12px 4px 14px;
+    font-size:.9rem;
+    color: var(--ink);
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:10px;
+  }
+  .tile figcaption span{
+    color: var(--ink-soft);
+    font-size:.78rem;
+    white-space:nowrap;
+  }
+
+  /* プレースホルダー（画像に差し替えるまでの仮表示） */
+  .ph{
+    width:100%;
+    aspect-ratio: 4/3;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:"Shippori Mincho",serif;
+    letter-spacing:.12em;
+    color: rgba(237,231,216,.9);
+    font-size: .95rem;
+  }
+  .ph.g1{ background: linear-gradient(160deg, #4a6956, #2f4439); }
+  .ph.g2{ background: linear-gradient(160deg, #605f58, #3d3c38); }
+  .ph.g3{ background: linear-gradient(160deg, #6f8a79, #4a6956); }
+  .ph.g4{ background: linear-gradient(160deg, #75746b, #4b4a45); }
+
+  /* ---- ライトボックス ---- */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    background: rgba(30,30,28,.88);
+    z-index: 100;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding: 24px calc(var(--wall-w) + 24px);
+  }
+  .lightbox.is-open{ display:flex; }
+  .lightbox-inner{
+    max-width: 880px;
+    width:100%;
+    text-align:center;
+  }
+  .lightbox-inner .art,
+  .lightbox-inner .ph{
+    max-height: 72vh;
+    width:auto;
+    max-width:100%;
+    margin: 0 auto;
+    display:flex;
+    background-color:#fff;
+  }
+  .lightbox-inner .ph{ width:100%; }
+  .lightbox-caption{
+    color: var(--paper);
+    margin-top: 14px;
+    font-size:.95rem;
+  }
+  .lightbox-close{
+    position:absolute;
+    top: 18px;
+    right: calc(var(--wall-w) + 18px);
+    background:none;
+    border:1px solid var(--paper-dim);
+    color: var(--paper);
+    font-size: 1rem;
+    width: 40px; height:40px;
+    border-radius: 50%;
+    cursor:pointer;
+  }
+  .lightbox-close:hover{ background: var(--green); border-color: var(--green); }
+
+  /* ---- フッター ---- */
+  footer{
+    background: var(--gray-bg-deep);
+    padding: clamp(40px, 6vw, 60px) clamp(20px, 5vw, 64px) 36px;
+    color: var(--paper-dim);
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--gray-line);
+  }
+  .footer-grid h4{
+    color: var(--green-pale);
+    font-size:.82rem;
+    letter-spacing:.1em;
+    margin: 0 0 14px;
+    font-weight:500;
+  }
+  .footer-grid ul{
+    list-style:none; margin:0; padding:0;
+  }
+  .footer-grid li{ margin-bottom: 8px; }
+  .footer-grid a{
+    color: var(--paper-dim);
+    text-decoration:none;
+    font-size:.92rem;
+  }
+  .footer-grid a:hover{ color: var(--paper); }
+  .footer-grid p{ font-size:.88rem; margin:0 0 14px; max-width:34ch; }
+  .footer-form{
+    display:flex;
+    gap:8px;
+    margin-top:6px;
+  }
+  .footer-form input[type="email"]{
+    flex:1;
+    min-width:0;
+    padding: 9px 12px;
+    border:1px solid var(--gray-line);
+    background: transparent;
+    color: var(--paper);
+    font-size:.85rem;
+    border-radius:2px;
+  }
+  .footer-form button{
+    padding: 9px 16px;
+    border:none;
+    background: var(--green);
+    color: var(--paper);
+    font-size:.85rem;
+    border-radius:2px;
+    cursor:pointer;
+  }
+  .footer-form button:hover{ background: var(--green-deep); }
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    padding-top: 22px;
+    font-size:.78rem;
+    color: var(--ink-soft);
+  }
+  .footer-bottom .ai-notice{
+    max-width: 52ch;
+  }
+
+  @media (max-width: 900px){
+    .grid{ grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px){
+    :root{ --wall-w: var(--wall-w-m); }
+    header{ flex-direction:column; align-items:flex-start; gap:14px; }
+    nav.main ul{ gap:16px; flex-wrap:wrap; }
+    .grid{ grid-template-columns: 1fr; }
+    .footer-grid{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wall left" aria-hidden="true"></div>
+<div class="wall right" aria-hidden="true"></div>
+
+<div class="page">
+
+  <header>
+    <a href="index.html" class="brand">しろあるき <small>SHIRO ARUKI</small></a>
+    <nav class="main" aria-label="メインナビゲーション">
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="blog.html">BLOG</a></li>
+        <li><a href="gallery.html" aria-current="page">GALLERY</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-head">
+    <p class="eyebrow">GALLERY</p>
+    <h1 class="page-title">ギャラリー</h1>
+    <p>城をテーマに描いた漫画とイラストを並べています。クリックで大きく表示されます。</p>
+  </section>
+
+  <div class="stone-divider" aria-hidden="true"></div>
+
+  <section class="gallery">
+
+    <div class="gallery-filter" role="group" aria-label="絞り込み">
+      <button type="button" class="is-active" data-filter="all">すべて</button>
+      <button type="button" data-filter="illust">イラスト</button>
+      <button type="button" data-filter="manga">漫画</button>
+    </div>
+
+    <!-- 画像に差し替えるときは、<div class="ph ..."> を
+         <img class="art" src="images/xxx.jpg" alt="説明"> に置き換えてください -->
+    <div class="grid">
+
+      <figure class="tile" data-cat="illust" tabindex="0">
+        <div class="ph g1">天守閣</div>
+        <figcaption>天守閣のスケッチ <span>2026.08</span></figcaption>
+      </figure>
+
+      <figure class="tile" data-cat="illust" tabindex="0">
+        <div class="ph g2">石垣</div>
+        <figcaption>石垣の積み方メモ <span>2026.08</span></figcaption>
+      </figure>
+
+      <figure class="tile" data-cat="manga" tabindex="0">
+        <div class="ph g3">四コマ</div>
+        <figcaption>城めぐり四コマ その1 <span>2026.07</span></figcaption>
+      </figure>
+
+      <figure class="tile" data-cat="illust" tabindex="0">
+        <div class="ph g4">城門</div>
+        <figcaption>城門と櫓 <span>2026.07</span></figcaption>
+      </figure>
+
+      <figure class="tile" data-cat="manga" tabindex="0">
+        <div class="ph g1">短編</div>
+        <figcaption>石垣職人の短編 <span>2026.06</span></figcaption>
+      </figure>
+
+      <figure class="tile" data-cat="illust" tabindex="0">
+        <div class="ph g3">堀</div>
+        <figcaption>雨上がりの堀 <span>2026.06</span></figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>SHIRO ARUKI</h4>
+        <p>日本の城をめぐる個人の記録サイトです。ご感想・情報提供はお気軽にどうぞ。</p>
+        <form class="footer-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+          <label for="footer-email" style="position:absolute;left:-9999px;">メールアドレス</label>
+          <input id="footer-email" type="email" name="email" placeholder="メールアドレス" required>
+          <button type="submit">送信</button>
+        </form>
+      </div>
+      <div>
+        <h4>MENU</h4>
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="blog.html">BLOG</a></li>
+          <li><a href="gallery.html">GALLERY</a></li>
+          <li><a href="about.html">ABOUT</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>AZALEA CREATIVE ROOM</h4>
+        <ul>
+          <li><a href="#">サイト一覧へ戻る</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="ai-notice">当サイトの文章・画像は生成AIの学習データとしての利用を禁じます。</p>
+      <p>&copy; 2026 しろあるき</p>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ライトボックス -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="拡大表示">
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="閉じる">&times;</button>
+  <div class="lightbox-inner">
+    <div id="lightboxArt"></div>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var tiles = document.querySelectorAll('.tile');
+    var buttons = document.querySelectorAll('.gallery-filter button');
+    var box = document.getElementById('lightbox');
+    var art = document.getElementById('lightboxArt');
+    var cap = document.getElementById('lightboxCaption');
+    var closeBtn = document.getElementById('lightboxClose');
+
+    // 絞り込み
+    buttons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        buttons.forEach(function(b){ b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        var f = btn.getAttribute('data-filter');
+        tiles.forEach(function(t){
+          var show = (f === 'all' || t.getAttribute('data-cat') === f);
+          t.classList.toggle('is-hidden', !show);
+        });
+      });
+    });
+
+    // ライトボックス
+    function open(tile){
+      var media = tile.querySelector('.art, .ph');
+      art.innerHTML = '';
+      art.appendChild(media.cloneNode(true));
+      cap.textContent = tile.querySelector('figcaption').firstChild.textContent.trim();
+      box.classList.add('is-open');
+      closeBtn.focus();
+    }
+    function close(){ box.classList.remove('is-open'); }
+
+    tiles.forEach(function(t){
+      t.addEventListener('click', function(){ open(t); });
+      t.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(t); }
+      });
+    });
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function(e){ if(e.target === box) close(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+  })();
+</script>
+</body>
+</html>
