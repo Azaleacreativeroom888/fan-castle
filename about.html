@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABOUT ｜ しろあるき</title>
+<meta name="description" content="日本各地の城をめぐる記録サイト「しろあるき」のリンク集とお問い合わせフォーム。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gray-bg:      #4b4a45;
+    --gray-bg-deep: #3d3c38;
+    --gray-line:    #605f58;
+    --paper:        #ede7d8;
+    --paper-dim:    #ddd6c3;
+    --ink:          #3a362e;
+    --ink-soft:     #6b6558;
+    --green:        #4a6956;
+    --green-deep:   #2f4439;
+    --green-pale:   #9bb3a3;
+    --gold:         #a98e56;
+    --error:        #9a3b3b;
+
+    --wall-w: 56px;
+    --wall-w-m: 20px;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+
+  body{
+    background: var(--gray-bg);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.035) 0px, rgba(0,0,0,0.035) 1px, transparent 1px, transparent 64px);
+    color: var(--ink);
+    font-family: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,h2,h3,.brand,.page-title{
+    font-family: "Shippori Mincho", serif;
+  }
+
+  .wall{
+    position: fixed;
+    top:0; bottom:0;
+    width: var(--wall-w);
+    background: var(--green);
+    background-image: linear-gradient(180deg, var(--green-deep), var(--green) 12%, var(--green) 88%, var(--green-deep));
+    z-index: 40;
+  }
+  .wall::after{
+    content:"";
+    position:absolute; top:0; bottom:0;
+    width: 6px;
+    background: var(--green-deep);
+    opacity:.55;
+  }
+  .wall.left{ left:0; }
+  .wall.left::after{ right:0; }
+  .wall.right{ right:0; }
+  .wall.right::after{ left:0; }
+
+  .page{
+    margin: 0 var(--wall-w);
+    min-height: 100vh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  header{
+    padding: 28px clamp(20px, 5vw, 64px) 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 24px;
+    border-bottom: 1px solid var(--gray-line);
+  }
+  .brand{
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--paper);
+    letter-spacing: .06em;
+    text-decoration:none;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .brand small{
+    font-family:"Zen Kaku Gothic New",sans-serif;
+    font-size:.62rem;
+    font-weight:500;
+    color: var(--green-pale);
+    letter-spacing:.16em;
+  }
+  nav.main ul{
+    list-style:none;
+    display:flex;
+    gap: clamp(18px, 3vw, 40px);
+    margin:0; padding:0;
+  }
+  nav.main a{
+    color: var(--paper-dim);
+    text-decoration:none;
+    font-size: .98rem;
+    letter-spacing:.04em;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: border-color .2s, color .2s;
+  }
+  nav.main a:hover,
+  nav.main a:focus-visible{
+    color: var(--paper);
+    border-color: var(--green-pale);
+  }
+  nav.main a[aria-current="page"]{
+    color: var(--paper);
+    border-color: var(--gold);
+  }
+
+  .page-head{
+    padding: clamp(40px, 6vw, 64px) clamp(20px, 5vw, 64px) clamp(28px, 4vw, 40px);
+  }
+  .page-head .eyebrow{
+    color: var(--green-pale);
+    font-size:.85rem;
+    letter-spacing:.1em;
+    margin: 0 0 12px;
+  }
+  .page-title{
+    color: var(--paper);
+    font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+    font-weight: 800;
+    margin: 0 0 14px;
+  }
+  .page-head p{
+    color: var(--paper-dim);
+    max-width: 56ch;
+    margin:0;
+  }
+
+  .stone-divider{
+    height: 22px;
+    background:
+      linear-gradient(135deg, transparent 45%, var(--gray-line) 45%, var(--gray-line) 55%, transparent 55%),
+      linear-gradient(45deg, transparent 45%, var(--gray-line) 45%, var(--gray-line) 55%, transparent 55%);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 0;
+    opacity:.5;
+  }
+
+  /* ---- 本文 ---- */
+  .content{
+    background: var(--paper);
+    flex:1;
+    padding: clamp(48px, 7vw, 80px) clamp(20px, 5vw, 64px) clamp(64px, 8vw, 96px);
+  }
+  .content-inner{
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .section-label{
+    display:flex;
+    align-items:center;
+    gap: 14px;
+    margin: 0 0 18px;
+    font-family:"Shippori Mincho", serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing:.04em;
+  }
+  .section-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: var(--paper-dim);
+  }
+
+  /* リンクカード */
+  .link-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 44px;
+  }
+  .link-card{
+    display:flex;
+    align-items:center;
+    gap: 14px;
+    text-decoration:none;
+    background:#faf7ee;
+    border: 1px solid var(--paper-dim);
+    border-left: 5px solid var(--green);
+    padding: 14px 16px;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .link-card:hover,
+  .link-card:focus-visible{
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(58,54,46,.15);
+    border-left-color: var(--green-deep);
+    outline:none;
+  }
+  .link-icon{
+    flex-shrink:0;
+    width: 42px; height: 42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 1.4rem;
+    background: var(--paper);
+    border: 1px solid var(--paper-dim);
+  }
+  .link-text{ flex:1; min-width:0; }
+  .link-name{
+    display:block;
+    font-weight:700;
+    font-size:.95rem;
+    color: var(--ink);
+    line-height:1.5;
+  }
+  .link-desc{
+    display:block;
+    font-size:.78rem;
+    color: var(--ink-soft);
+    line-height:1.55;
+  }
+  .link-arrow{
+    flex-shrink:0;
+    font-size:1.2rem;
+    color: var(--green-pale);
+    transition: color .2s, transform .2s;
+  }
+  .link-card:hover .link-arrow{
+    color: var(--green);
+    transform: translateX(3px);
+  }
+
+  /* フォーム */
+  .form-card{
+    background:#faf7ee;
+    border: 1px solid var(--paper-dim);
+    border-left: 5px solid var(--green);
+    padding: 30px clamp(20px, 4vw, 36px) 34px;
+  }
+  .form-intro{
+    margin: 0 0 24px;
+    font-size:.92rem;
+    color: var(--ink-soft);
+  }
+  .form-group{ margin-bottom: 20px; }
+  .form-label{
+    display:block;
+    font-size:.85rem;
+    font-weight:500;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing:.04em;
+  }
+  .required{
+    color: var(--error);
+    font-style:normal;
+  }
+  .form-input,
+  .form-textarea{
+    width:100%;
+    font-family: inherit;
+    font-size: .95rem;
+    color: var(--ink);
+    background:#fff;
+    border: 1px solid #c9c1ad;
+    padding: 10px 14px;
+    border-radius: 2px;
+    outline:none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .form-input:focus,
+  .form-textarea:focus{
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(74,105,86,.18);
+  }
+  .form-textarea{
+    resize: vertical;
+    min-height: 150px;
+  }
+  .field-error{
+    display:block;
+    font-size:.78rem;
+    color: var(--error);
+    margin-top: 4px;
+  }
+  .form-submit{
+    font-family: inherit;
+    font-size:.95rem;
+    letter-spacing:.08em;
+    color: var(--paper);
+    background: var(--green);
+    border: none;
+    padding: 12px 32px;
+    border-radius: 2px;
+    cursor:pointer;
+    transition: background .2s;
+  }
+  .form-submit:hover{ background: var(--green-deep); }
+  .form-submit:disabled{ opacity:.5; cursor:not-allowed; }
+
+  .form-success{
+    background: #e3ece6;
+    border: 1px solid var(--green-pale);
+    color: var(--green-deep);
+    padding: 16px 20px;
+    text-align:center;
+    margin-bottom: 20px;
+    font-size:.95rem;
+  }
+  .form-error-global{
+    background: #f3e3e0;
+    border: 1px solid #d9aaa3;
+    color: var(--error);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size:.88rem;
+  }
+
+  .back-link{
+    display:inline-block;
+    margin-top: 40px;
+    color: var(--green);
+    text-decoration:none;
+    font-size:.9rem;
+    letter-spacing:.04em;
+    border-bottom: 1px solid transparent;
+  }
+  .back-link:hover{ border-color: var(--green); }
+
+  /* ---- フッター ---- */
+  footer{
+    background: var(--gray-bg-deep);
+    padding: clamp(40px, 6vw, 60px) clamp(20px, 5vw, 64px) 36px;
+    color: var(--paper-dim);
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--gray-line);
+  }
+  .footer-grid h4{
+    color: var(--green-pale);
+    font-size:.82rem;
+    letter-spacing:.1em;
+    margin: 0 0 14px;
+    font-weight:500;
+  }
+  .footer-grid ul{ list-style:none; margin:0; padding:0; }
+  .footer-grid li{ margin-bottom: 8px; }
+  .footer-grid a{
+    color: var(--paper-dim);
+    text-decoration:none;
+    font-size:.92rem;
+  }
+  .footer-grid a:hover{ color: var(--paper); }
+  .footer-grid p{ font-size:.88rem; margin:0 0 14px; max-width:38ch; }
+  .footer-bottom{
+    padding-top: 22px;
+    font-size:.78rem;
+    color: #a9a698;
+    line-height:1.8;
+  }
+  .footer-bottom p{ margin: 0 0 6px; max-width: 80ch; }
+
+  @media (max-width: 640px){
+    :root{ --wall-w: var(--wall-w-m); }
+    header{ flex-direction:column; align-items:flex-start; gap:14px; }
+    nav.main ul{ gap:16px; flex-wrap:wrap; }
+    .link-grid{ grid-template-columns: 1fr; }
+    .footer-grid{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wall left" aria-hidden="true"></div>
+<div class="wall right" aria-hidden="true"></div>
+
+<div class="page">
+
+  <header>
+    <a href="index.html" class="brand">しろあるき <small>SHIRO ARUKI</small></a>
+    <nav class="main" aria-label="メインナビゲーション">
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="blog.html">BLOG</a></li>
+        <li><a href="gallery.html">GALLERY</a></li>
+        <li><a href="about.html" aria-current="page">ABOUT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-head">
+    <p class="eyebrow">ABOUT &amp; CONTACT</p>
+    <h1 class="page-title">このサイトについて</h1>
+    <p>日本の城をめぐる記録サイトです。ご連絡は以下のSNSかフォームからお願いします。</p>
+  </section>
+
+  <div class="stone-divider" aria-hidden="true"></div>
+
+  <section class="content">
+    <div class="content-inner">
+
+      <h2 class="section-label">漫画・イラスト掲載サイト</h2>
+      <div class="link-grid">
+
+        <a class="link-card" href="https://rookie.shonenjump.com/users/14728546961183734555" target="_blank" rel="noopener">
+          <div class="link-icon">📚</div>
+          <div class="link-text">
+            <span class="link-name">ジャンプルーキー</span>
+            <span class="link-desc">オリジナル漫画を掲載中</span>
+          </div>
+          <span class="link-arrow">›</span>
+        </a>
+
+        <a class="link-card" href="https://www.pixiv.net/users/105728284" target="_blank" rel="noopener">
+          <div class="link-icon">🎨</div>
+          <div class="link-text">
+            <span class="link-name">Pixiv</span>
+            <span class="link-desc">二次創作はこちらに掲載</span>
+          </div>
+          <span class="link-arrow">›</span>
+        </a>
+
+      </div>
+
+      <h2 class="section-label">SNS・その他</h2>
+      <div class="link-grid">
+
+        <a class="link-card" href="https://bsky.app/profile/azaleaazalea88.bsky.social" target="_blank" rel="noopener">
+          <div class="link-icon">🦋</div>
+          <div class="link-text">
+            <span class="link-name">Bluesky</span>
+            <span class="link-desc">近況・作品のお知らせ</span>
+          </div>
+          <span class="link-arrow">›</span>
+        </a>
+
+        <a class="link-card" href="https://www.youtube.com/@LilyPopins0512" target="_blank" rel="noopener">
+          <div class="link-icon">🎬</div>
+          <div class="link-text">
+            <span class="link-name">YouTube（リリポピ）</span>
+            <span class="link-desc">動画チャンネル</span>
+          </div>
+          <span class="link-arrow">›</span>
+        </a>
+
+        <a class="link-card" href="https://lilipopi.github.io/lilypopins/" target="_blank" rel="noopener">
+          <div class="link-icon">🌸</div>
+          <div class="link-text">
+            <span class="link-name">リリポピのホームページ</span>
+            <span class="link-desc">別サイト</span>
+          </div>
+          <span class="link-arrow">›</span>
+        </a>
+
+      </div>
+
+      <h2 class="section-label">Azalea72のホームページ</h2>
+      <div class="link-grid">
+
+        <a class="link-card" href="https://azaleacreativeroom888.github.io/storyreviewazalea/" target="_blank" rel="noopener">
+          <div class="link-icon">📖</div>
+          <div class="link-text">
+            <span class="link-name">書評サイト</span>
+            <span class="link-desc">本・アニメ・映画・ゲーム・小説の備忘録</span>
+          </div>
+          <span class="link-arrow">›</span>
+        </a>
+
+        <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-english/" target="_blank" rel="noopener">
+          <div class="link-icon">🍔</div>
+          <div class="link-text">
+            <span class="link-name">英語サイト（English Site）</span>
+            <span class="link-desc">英語話者と英語学習者に向けたサイト</span>
+          </div>
+          <span class="link-arrow">›</span>
+        </a>
+
+        <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-watercolor/" target="_blank" rel="noopener">
+          <div class="link-icon">☁️</div>
+          <div class="link-text">
+            <span class="link-name">水彩画サイト</span>
+            <span class="link-desc">水彩画掲載</span>
+          </div>
+          <span class="link-arrow">›</span>
+        </a>
+
+      </div>
+
+      <h2 class="section-label">お問い合わせフォーム</h2>
+
+      <div class="form-card">
+        <p class="form-intro">ご質問・ご感想などはこちらからどうぞ。<br>Gmailで受け取り、返信いたします。</p>
+
+        <div data-fs-success class="form-success" style="display:none;">
+          <p style="margin:0;">メッセージを送信しました。ありがとうございます！</p>
+        </div>
+
+        <div data-fs-error class="form-error-global" style="display:none;"></div>
+
+        <form id="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+
+          <div class="form-group">
+            <label class="form-label" for="name">お名前</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="お名前（ニックネームでも）">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">メールアドレス <span class="required">*</span></label>
+            <input class="form-input" type="email" id="email" name="email" data-fs-field placeholder="example@email.com" required>
+            <span data-fs-error="email" class="field-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="message">メッセージ <span class="required">*</span></label>
+            <textarea class="form-textarea" id="message" name="message" data-fs-field placeholder="メッセージを入力してください…" rows="6" required></textarea>
+            <span data-fs-error="message" class="field-error"></span>
+          </div>
+
+          <button class="form-submit" type="submit" data-fs-submit-btn>送信する</button>
+
+        </form>
+      </div>
+
+      <a class="back-link" href="index.html">← トップページに戻る</a>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>SHIRO ARUKI</h4>
+        <p>日本の城をめぐる個人の記録サイトです。</p>
+      </div>
+      <div>
+        <h4>MENU</h4>
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="blog.html">BLOG</a></li>
+          <li><a href="gallery.html">GALLERY</a></li>
+          <li><a href="about.html">ABOUT</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>AZALEA CREATIVE ROOM</h4>
+        <ul>
+          <li><a href="#">サイト一覧へ戻る</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>当サイトに掲載されている画像・文章・作品について、AI学習への利用、トレース（トレパク）、無断転載・転載、二次利用を禁止します。スクリーンショットの転載・無断引用はご遠慮ください。</p>
+      <p>Please refrain from using any images, text, or works on this website for AI training, tracing, unauthorized reproduction, redistribution, or secondary use.</p>
+      <p>&copy; 2026 しろあるき</p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#contact-form', formId: 'maqvpvoz' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+</body>
+</html>
